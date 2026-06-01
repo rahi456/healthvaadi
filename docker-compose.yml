@@ -1,0 +1,22 @@
+services:
+  healthvadi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: healthvadi-app
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      - NODE_ENV=production
+
+  nginx-proxy:
+    image: nginx:alpine
+    container_name: healthvadi-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx-proxy.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - healthvadi
+    restart: unless-stopped
